@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS scenarios (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  workload JSONB NOT NULL,
+  result JSONB NOT NULL
+);
