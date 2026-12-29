@@ -1,13 +1,8 @@
-node_modules
-.next
-.env
-.env.local
-.vercel
-.DS_Store
 # Environment variables and secrets
 .env
-.env.local
-.env.*.local
+.env.*
+.evn
+.evn.*
 !.env.example
 
 # Dependencies
@@ -17,6 +12,10 @@ node_modules/
 .next/
 out/
 dist/
+
+# Platform & OS files
+.vercel
+.DS_Store
 
 # Debug logs
 npm-debug.log*
