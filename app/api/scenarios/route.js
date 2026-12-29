@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { getSql, ensureTable } from "@/lib/db";
+import { validateScenarioPayload } from "@/lib/validation";
 
 export async function GET() {
   try {
@@ -16,15 +17,17 @@ export async function GET() {
 export async function POST(request) {
   try {
     const body = await request.json();
-    if (!body.name || !body.workload || !body.result) {
-      return NextResponse.json({error:"name, workload and result are required."},{status:400});
+    const check = validateScenarioPayload(body);
+    if (!check.valid) {
+      return NextResponse.json({ error: check.error }, { status: 400 });
     }
+    const { name, workload, result } = check.value;
     const sql = getSql();
     await ensureTable(sql);
     const id = randomUUID();
     const rows = await sql`
       INSERT INTO scenarios (id, name, workload, result)
-      VALUES (${id}, ${String(body.name).slice(0,100)}, ${JSON.stringify(body.workload)}::jsonb, ${JSON.stringify(body.result)}::jsonb)
+      VALUES (${id}, ${name}, ${JSON.stringify(workload)}::jsonb, ${JSON.stringify(result)}::jsonb)
       RETURNING id, name, created_at, workload, result
     `;
     return NextResponse.json({scenario:rows[0]}, {status:201});
